@@ -1,0 +1,1287 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Men's Categories - Nykaa Style</title>
+
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #fff;
+            color: #222;
+        }
+
+
+        /* =====================================
+           NAVBAR
+        ===================================== */
+
+        .navbar {
+
+            height: 70px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 0 6%;
+
+            border-bottom: 1px solid #eee;
+
+            background: white;
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 100;
+
+        }
+
+
+        .logo {
+
+            font-size: 30px;
+
+            font-weight: bold;
+
+            color: #e80071;
+
+        }
+
+
+        .nav-links {
+
+            display: flex;
+
+            list-style: none;
+
+            gap: 28px;
+
+        }
+
+
+        .nav-links a {
+
+            text-decoration: none;
+
+            color: #333;
+
+            font-size: 14px;
+
+        }
+
+
+        .nav-links a:hover {
+
+            color: #e80071;
+
+        }
+
+
+        .search {
+
+            width: 250px;
+
+            padding: 11px 15px;
+
+            border: 1px solid #ddd;
+
+            border-radius: 4px;
+
+            outline: none;
+
+        }
+
+
+        /* =====================================
+           PAGE HEADER
+        ===================================== */
+
+        .page-header {
+
+            text-align: center;
+
+            padding: 45px 20px 30px;
+
+            background: #fff5f8;
+
+        }
+
+
+        .page-header h1 {
+
+            font-size: 32px;
+
+            margin-bottom: 10px;
+
+        }
+
+
+        .page-header p {
+
+            color: #777;
+
+            font-size: 14px;
+
+        }
+
+
+        /* =====================================
+           CATEGORY SECTION
+        ===================================== */
+
+        .category-section {
+
+            padding: 35px 5% 60px;
+
+        }
+
+
+        .section-title {
+
+            text-align: center;
+
+            margin-bottom: 25px;
+
+        }
+
+
+        .section-title h2 {
+
+            font-size: 27px;
+
+            margin-bottom: 8px;
+
+        }
+
+
+        .section-title p {
+
+            color: #777;
+
+            font-size: 14px;
+
+        }
+
+
+        /* =====================================
+           CAROUSEL
+        ===================================== */
+
+        .carousel-wrapper {
+
+            position: relative;
+
+            max-width: 1300px;
+
+            margin: auto;
+
+        }
+
+
+        .category-carousel {
+
+            display: flex;
+
+            gap: 20px;
+
+            overflow-x: auto;
+
+            scroll-behavior: smooth;
+
+            scrollbar-width: none;
+
+            padding: 10px 5px 25px;
+
+        }
+
+
+        .category-carousel::-webkit-scrollbar {
+
+            display: none;
+
+        }
+
+
+        /* =====================================
+           CATEGORY CARD
+        ===================================== */
+
+        .category-card {
+
+            min-width: 210px;
+
+            height: 280px;
+
+            flex-shrink: 0;
+
+            position: relative;
+
+            overflow: hidden;
+
+            border-radius: 12px;
+
+            background: #f5f5f5;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 3px 12px rgba(0,0,0,0.10);
+
+            transition: 0.3s;
+
+        }
+
+
+        .category-card:hover {
+
+            transform: translateY(-7px);
+
+            box-shadow:
+                0 8px 22px rgba(0,0,0,0.16);
+
+        }
+
+
+        .category-card img {
+
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: cover;
+
+            transition: 0.5s;
+
+        }
+
+
+        .category-card:hover img {
+
+            transform: scale(1.08);
+
+        }
+
+
+        /* =====================================
+           CARD OVERLAY
+        ===================================== */
+
+        .card-overlay {
+
+            position: absolute;
+
+            left: 0;
+
+            right: 0;
+
+            bottom: 0;
+
+            padding: 55px 15px 20px;
+
+            color: white;
+
+            text-align: center;
+
+            background:
+                linear-gradient(
+                    transparent,
+                    rgba(0,0,0,0.80)
+                );
+
+        }
+
+
+        .card-overlay h3 {
+
+            font-size: 19px;
+
+            margin-bottom: 6px;
+
+        }
+
+
+        .card-overlay p {
+
+            font-size: 12px;
+
+            color: #eee;
+
+        }
+
+
+        /* =====================================
+           CAROUSEL BUTTONS
+        ===================================== */
+
+        .carousel-btn {
+
+            position: absolute;
+
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            width: 45px;
+
+            height: 45px;
+
+            border-radius: 50%;
+
+            border: 1px solid #ddd;
+
+            background: white;
+
+            box-shadow:
+                0 3px 12px rgba(0,0,0,0.15);
+
+            cursor: pointer;
+
+            font-size: 22px;
+
+            z-index: 5;
+
+        }
+
+
+        .carousel-btn:hover {
+
+            background: #e80071;
+
+            color: white;
+
+            border-color: #e80071;
+
+        }
+
+
+        .prev-btn {
+
+            left: -10px;
+
+        }
+
+
+        .next-btn {
+
+            right: -10px;
+
+        }
+
+
+        /* =====================================
+           FEATURE BANNER
+        ===================================== */
+
+        .men-banner {
+
+            margin: 0 5% 70px;
+
+            max-width: 1300px;
+
+            margin-left: auto;
+
+            margin-right: auto;
+
+            padding: 45px;
+
+            border-radius: 15px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #261b1f,
+                    #4a2936
+                );
+
+            color: white;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 30px;
+
+        }
+
+
+        .banner-content {
+
+            max-width: 600px;
+
+        }
+
+
+        .banner-content span {
+
+            color: #ff7bac;
+
+            font-size: 13px;
+
+            font-weight: bold;
+
+            letter-spacing: 2px;
+
+        }
+
+
+        .banner-content h2 {
+
+            font-size: 32px;
+
+            margin: 12px 0;
+
+        }
+
+
+        .banner-content p {
+
+            color: #ddd;
+
+            line-height: 1.6;
+
+            font-size: 14px;
+
+        }
+
+
+        .shop-btn {
+
+            margin-top: 20px;
+
+            padding: 12px 25px;
+
+            background: #e80071;
+
+            color: white;
+
+            border: none;
+
+            border-radius: 4px;
+
+            cursor: pointer;
+
+            font-weight: bold;
+
+        }
+
+
+        .shop-btn:hover {
+
+            background: #c9005e;
+
+        }
+
+
+        .banner-image {
+
+            width: 330px;
+
+            height: 210px;
+
+            object-fit: cover;
+
+            border-radius: 12px;
+
+        }
+
+
+        /* =====================================
+           FOOTER
+        ===================================== */
+
+        footer {
+
+            background: #111;
+
+            color: white;
+
+            padding: 55px 7% 20px;
+
+        }
+
+
+        .footer-container {
+
+            max-width: 1250px;
+
+            margin: auto;
+
+            display: grid;
+
+            grid-template-columns:
+                2fr 1fr 1fr 1.5fr;
+
+            gap: 45px;
+
+        }
+
+
+        .footer-logo {
+
+            font-size: 27px;
+
+            color: #e80071;
+
+            font-weight: bold;
+
+            margin-bottom: 15px;
+
+        }
+
+
+        .footer-column h3 {
+
+            font-size: 16px;
+
+            margin-bottom: 20px;
+
+            color: white;
+
+        }
+
+
+        .footer-column p {
+
+            color: #aaa;
+
+            font-size: 13px;
+
+            line-height: 1.8;
+
+            margin-bottom: 8px;
+
+        }
+
+
+        .footer-column a {
+
+            display: block;
+
+            color: #aaa;
+
+            text-decoration: none;
+
+            font-size: 13px;
+
+            margin-bottom: 12px;
+
+        }
+
+
+        .footer-column a:hover {
+
+            color: #e80071;
+
+        }
+
+
+        /* =====================================
+           SOCIAL ICONS
+        ===================================== */
+
+        .social-icons {
+
+            display: flex;
+
+            gap: 10px;
+
+            margin-top: 18px;
+
+        }
+
+
+        .social-icons a {
+
+            width: 36px;
+
+            height: 36px;
+
+            border-radius: 50%;
+
+            background: #292929;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            color: white;
+
+            margin: 0;
+
+        }
+
+
+        .social-icons a:hover {
+
+            background: #e80071;
+
+            color: white;
+
+        }
+
+
+        /* =====================================
+           COPYRIGHT
+        ===================================== */
+
+        .copyright {
+
+            max-width: 1250px;
+
+            margin: 35px auto 0;
+
+            padding-top: 20px;
+
+            border-top: 1px solid #333;
+
+            text-align: center;
+
+            color: #777;
+
+            font-size: 12px;
+
+        }
+
+
+        /* =====================================
+           RESPONSIVE
+        ===================================== */
+
+        @media (max-width: 900px) {
+
+            .search {
+
+                display: none;
+
+            }
+
+            .footer-container {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+
+            }
+
+            .men-banner {
+
+                margin-left: 5%;
+
+                margin-right: 5%;
+
+            }
+
+        }
+
+
+        @media (max-width: 600px) {
+
+            .nav-links {
+
+                display: none;
+
+            }
+
+            .category-card {
+
+                min-width: 170px;
+
+                height: 240px;
+
+            }
+
+            .men-banner {
+
+                flex-direction: column;
+
+                text-align: center;
+
+                padding: 30px 20px;
+
+            }
+
+            .banner-image {
+
+                width: 100%;
+
+            }
+
+            .footer-container {
+
+                grid-template-columns: 1fr;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================
+     NAVBAR
+===================================== -->
+
+<nav class="navbar">
+
+    <div class="logo">
+        nykaa
+    </div>
+
+
+    <ul class="nav-links">
+
+        <li>
+            <a href="index.html">
+                Home
+            </a>
+        </li>
+
+        <li>
+            <a href="women.html">
+                Women
+            </a>
+        </li>
+
+        <li>
+            <a href="men.html">
+                Men
+            </a>
+        </li>
+
+        <li>
+            <a href="#">
+                Brands
+            </a>
+        </li>
+
+        <li>
+            <a href="#">
+                Offers
+            </a>
+        </li>
+
+    </ul>
+
+
+    <input
+        type="text"
+        class="search"
+        placeholder="Search products...">
+
+
+</nav>
+
+
+
+<!-- =====================================
+     HEADER
+===================================== -->
+
+<section class="page-header">
+
+    <h1>
+        Men's Beauty & Grooming
+    </h1>
+
+    <p>
+        Explore skincare, grooming, fragrance and more
+    </p>
+
+</section>
+
+
+
+<!-- =====================================
+     MEN'S CATEGORIES
+===================================== -->
+
+<section class="category-section">
+
+
+    <div class="section-title">
+
+        <h2>
+            Shop Men's Categories
+        </h2>
+
+        <p>
+            Everything you need for your grooming routine
+        </p>
+
+    </div>
+
+
+    <div class="carousel-wrapper">
+
+
+        <!-- LEFT BUTTON -->
+
+        <button
+            class="carousel-btn prev-btn"
+            onclick="moveCarousel(-1)">
+
+            &#10094;
+
+        </button>
+
+
+
+        <!-- CAROUSEL -->
+
+        <div
+            class="category-carousel"
+            id="menCarousel">
+
+
+            <!-- CARD 1 -->
+
+            <div class="category-card">
+
+                <img
+                src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=600&q=80"
+                alt="Men Skincare">
+
+                <div class="card-overlay">
+
+                    <h3>
+                        Skincare
+                    </h3>
+
+                    <p>
+                        Face Wash • Moisturizers
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- CARD 2 -->
+
+            <div class="category-card">
+
+                <img
+                src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=600&q=80"
+                alt="Men Grooming">
+
+                <div class="card-overlay">
+
+                    <h3>
+                        Grooming
+                    </h3>
+
+                    <p>
+                        Shaving • Beard Care
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- CARD 3 -->
+
+            <div class="category-card">
+
+                <img
+                src="https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=600&q=80"
+                alt="Men Perfume">
+
+                <div class="card-overlay">
+
+                    <h3>
+                        Fragrance
+                    </h3>
+
+                    <p>
+                        Perfumes • Deodorants
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- CARD 4 -->
+
+            <div class="category-card">
+
+                <img
+                src="https://images.unsplash.com/photo-1535585209827-a15fcdbc4c2d?auto=format&fit=crop&w=600&q=80"
+                alt="Men Haircare">
+
+                <div class="card-overlay">
+
+                    <h3>
+                        Haircare
+                    </h3>
+
+                    <p>
+                        Shampoo • Styling
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- CARD 5 -->
+
+            <div class="category-card">
+
+                <img
+                src="https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=600&q=80"
+                alt="Body Care">
+
+                <div class="card-overlay">
+
+                    <h3>
+                        Bath & Body
+                    </h3>
+
+                    <p>
+                        Body Wash • Lotions
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- CARD 6 -->
+
+            <div class="category-card">
+
+                <img
+                src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=600&q=80"
+                alt="Men Beauty Tools">
+
+                <div class="card-overlay">
+
+                    <h3>
+                        Beauty Tools
+                    </h3>
+
+                    <p>
+                        Trimmers • Accessories
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- CARD 7 -->
+
+            <div class="category-card">
+
+                <img
+                src="https://images.unsplash.com/photo-1556228578-8c89e6adf883?auto=format&fit=crop&w=600&q=80"
+                alt="Men Wellness">
+
+                <div class="card-overlay">
+
+                    <h3>
+                        Wellness
+                    </h3>
+
+                    <p>
+                        Self Care • Wellness
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- CARD 8 -->
+
+            <div class="category-card">
+
+                <img
+                src="https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=600&q=80"
+                alt="Men Beard Care">
+
+                <div class="card-overlay">
+
+                    <h3>
+                        Beard Care
+                    </h3>
+
+                    <p>
+                        Beard Oil • Beard Wash
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- RIGHT BUTTON -->
+
+        <button
+            class="carousel-btn next-btn"
+            onclick="moveCarousel(1)">
+
+            &#10095;
+
+        </button>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================
+     SPECIAL BANNER
+===================================== -->
+
+<section class="men-banner">
+
+
+    <div class="banner-content">
+
+        <span>
+            MEN'S GROOMING EDIT
+        </span>
+
+        <h2>
+            Upgrade Your Grooming Routine
+        </h2>
+
+        <p>
+            Discover skincare, fragrance, beard care
+            and grooming essentials specially selected
+            for men.
+        </p>
+
+        <button class="shop-btn">
+            SHOP NOW
+        </button>
+
+    </div>
+
+
+    <img
+    class="banner-image"
+    src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=800&q=80"
+    alt="Men Grooming">
+
+</section>
+
+
+
+<!-- =====================================
+     FOOTER
+===================================== -->
+
+<footer>
+
+
+    <div class="footer-container">
+
+
+        <!-- ABOUT -->
+
+        <div class="footer-column">
+
+            <div class="footer-logo">
+                nykaa
+            </div>
+
+            <p>
+                Your beauty and grooming destination.
+                Discover the latest products, trends
+                and essentials for everyone.
+            </p>
+
+
+            <div class="social-icons">
+
+                <a href="#">
+                    f
+                </a>
+
+                <a href="#">
+                    ◎
+                </a>
+
+                <a href="#">
+                    𝕏
+                </a>
+
+                <a href="#">
+                    ▶
+                </a>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- QUICK LINKS -->
+
+        <div class="footer-column">
+
+            <h3>
+                Quick Links
+            </h3>
+
+            <a href="index.html">
+                Home
+            </a>
+
+            <a href="women.html">
+                Women
+            </a>
+
+            <a href="men.html">
+                Men
+            </a>
+
+            <a href="#">
+                Offers
+            </a>
+
+        </div>
+
+
+
+        <!-- MEN -->
+
+        <div class="footer-column">
+
+            <h3>
+                Men's Categories
+            </h3>
+
+            <a href="#">
+                Skincare
+            </a>
+
+            <a href="#">
+                Grooming
+            </a>
+
+            <a href="#">
+                Fragrance
+            </a>
+
+            <a href="#">
+                Haircare
+            </a>
+
+        </div>
+
+
+
+        <!-- CONTACT -->
+
+        <div class="footer-column">
+
+            <h3>
+                Customer Support
+            </h3>
+
+            <p>
+                📞 1800-123-4567
+            </p>
+
+            <p>
+                ✉ support@example.com
+            </p>
+
+            <p>
+                Monday - Saturday
+            </p>
+
+            <p>
+                9:00 AM - 9:00 PM
+            </p>
+
+        </div>
+
+
+    </div>
+
+
+    <div class="copyright">
+
+        © 2026 Beauty Store. All Rights Reserved.
+
+    </div>
+
+
+</footer>
+
+
+
+<!-- =====================================
+     JAVASCRIPT
+===================================== -->
+
+<script>
+
+    function moveCarousel(direction) {
+
+        const carousel =
+            document.getElementById("menCarousel");
+
+        carousel.scrollBy({
+
+            left: direction * 450,
+
+            behavior: "smooth"
+
+        });
+
+    }
+
+</script>
+
+
+</body>
+
+</html>
+```
